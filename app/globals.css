@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy:        #0B1D3A;
+  --navy-light:  #162847;
+  --navy-medium: #1E3A5F;
+  --gold:        #C9A84C;
+  --gold-light:  #D4AF6A;
+  --gold-dark:   #B8912E;
+  --white:       #FFFFFF;
+  --off-white:   #F8F6F0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--navy);
+  background-color: var(--white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Grain texture fixed overlay ─── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* ─── Typography helpers ─── */
+.font-playfair { font-family: var(--font-playfair), Georgia, serif; }
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #C9A84C 0%, #D4AF6A 50%, #C9A84C 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Gradient mesh blob helpers ─── */
+.gradient-mesh {
+  background:
+    radial-gradient(ellipse at 15% 60%, rgba(201,168,76,0.14) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 25%, rgba(30,58,95,0.50)  0%, transparent 55%),
+    radial-gradient(ellipse at 55% 90%, rgba(201,168,76,0.09) 0%, transparent 55%);
+}
+
+/* ─── Section divider ─── */
+.divider-gold {
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #C9A84C, #D4AF6A);
+  border-radius: 2px;
+}
+
+/* ─── Custom scrollbar ─── */
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: #F8F6F0; }
+::-webkit-scrollbar-thumb { background: #C9A84C; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #B8912E; }
+
+/* ─── Button base ─── */
+@layer components {
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-gold text-navy font-semibold rounded-lg transition-all duration-200 hover:bg-gold-600 hover:shadow-lg hover:shadow-gold/20 active:scale-95;
+  }
+  .btn-gold-outline {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 border-2 border-gold text-gold font-semibold rounded-lg transition-all duration-200 hover:bg-gold hover:text-navy active:scale-95;
+  }
+  .btn-navy {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-navy text-white font-semibold rounded-lg transition-all duration-200 hover:bg-navy-700 hover:shadow-lg active:scale-95;
+  }
+  .section-heading {
+    @apply font-playfair text-4xl md:text-5xl font-bold text-navy leading-tight;
+  }
+  .section-label {
+    @apply text-gold font-semibold text-sm tracking-widest uppercase;
+  }
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl;
+  }
+}
